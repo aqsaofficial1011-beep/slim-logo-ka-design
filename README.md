@@ -1,0 +1,1 @@
+# slim-logo-ka-design
