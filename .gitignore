@@ -1,0 +1,4 @@
+node_modules/
+source/fonts/
+.env*
+.DS_Store
