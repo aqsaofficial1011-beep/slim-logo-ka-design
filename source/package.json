@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "fonts": "node fonts.js",
-    "build": "node build-styles.js ../logos && node build-lotus-look.js ../logos"
+    "build": "node build-styles.js ../logos && node build-lotus-look.js ../logos",
+    "build:final": "node build-final.js"
   },
   "dependencies": {
     "@fontsource/cinzel": "^6.0.0",
@@ -12,8 +13,15 @@
     "@fontsource/marcellus": "^6.0.0",
     "@fontsource/playfair-display": "^6.0.1",
     "opentype.js": "^1.3.4",
+    "paper": "^0.17.1",
     "wawoff2": "^2.0.1"
   },
-  "peerDependencies": { "playwright": "*" },
-  "peerDependenciesMeta": { "playwright": { "optional": true } }
+  "peerDependencies": {
+    "playwright": "*"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  }
 }
