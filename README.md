@@ -12,6 +12,7 @@ Final logo **1B, Figure with Face** hai.
 - `jpg/`: WhatsApp aur aam sharing
 - `social/`: profile pictures aur website icon
 - `sign-preview/`: sign board previews
+- `cover/`: Facebook cover photos (3 designs)
 
 Layouts: `stacked` (poora logo), `horizontal` (lamba), `icon` (sirf nishan).
 
@@ -36,4 +37,5 @@ npm install
 npm run fonts
 npm run build        # pehle ke options
 npm run build:final  # final 1B
+node build-cover.js  # cover photos
 ```
