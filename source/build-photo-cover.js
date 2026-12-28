@@ -43,7 +43,8 @@ const A={
   const [u0,u1]=warp=='mid'?[.33,.70]:[0,.5];const n=4000,w=[];let acc=0;const map=[0];
   for(let j=0;j<n;j++){const u=(j+.5)/n;const q=(u-u0)/(u1-u0);const d=nw/n+(q>0&&q<1?extra/((u1-u0)*n)*(warp=='mid'?1-Math.cos(2*Math.PI*q):1+Math.cos(Math.PI*q)):0);acc+=d;map.push(acc)}
   let j=0;for(let X=0;X<right;X++){while(j<n&&map[j+1]<X)j++;const u=(j+(X-map[j])/(map[j+1]-map[j]))/n;x.drawImage(i,Math.min(u*i.width,i.width-1),0,Math.max(1,i.width/nw),i.height*Math.min(1,H/h),X,oy,1,Math.min(H,h))}
-  if(warp=='left'){x.fillStyle='#071527';x.fillRect(right,0,W-right,H);const g=x.createLinearGradient(right-260,0,right,0);g.addColorStop(0,'rgba(7,21,39,0)');g.addColorStop(1,'#071527');x.fillStyle=g;x.fillRect(right-260,0,260,H);
+  if(warp=='left'){// the photo ends before the cover does: let its right side sink gradually into shadow
+   const D='8,20,37',g=x.createLinearGradient(right-430,0,right,0);[0,.06,.22,.46,.72,.92,1].forEach((v,k)=>g.addColorStop(k/6,`rgba(${D},${v})`));x.fillStyle=g;x.fillRect(right-430,0,430,H);x.fillStyle=`rgb(${D})`;x.fillRect(right-1,0,W-right+1,H);
    // plain backdrop behind the text (hides loose petals there)
    const o=document.createElement('canvas');o.width=1840;o.height=H;const y=o.getContext('2d');y.drawImage(i,0,0,i.width*.42,i.height*Math.min(1,H/h),0,0,1840,Math.min(H,h));y.globalCompositeOperation='destination-in';const m=y.createLinearGradient(1700,0,1840,0);m.addColorStop(0,'#000');m.addColorStop(1,'transparent');y.fillStyle=m;y.fillRect(0,0,1840,H);x.drawImage(o,0,0);
    const l=x.createLinearGradient(0,0,2000,0);l.addColorStop(0,'rgba(5,17,33,.45)');l.addColorStop(1,'rgba(5,17,33,0)');x.fillStyle=l;x.fillRect(0,0,2000,H)}
