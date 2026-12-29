@@ -11,6 +11,8 @@ for(const [l,{vb,s}] of Object.entries(L)){for(const [c,col] of Object.entries(C
 const sq=[95,-70,810,810];
 await shot(svg(sq,1080,bg(sq,'#fff')+icon(C['full-color'])),'social/profile-white.png');
 await shot(svg(sq,1080,bg(sq,'#1B4164')+icon(C['for-dark-background'])),'social/profile-navy.png');
+const full1=[-25,-15,1050,1050];// whole logo, sized to stay inside a round crop
+await shot(svg(full1,1500,bg(full1,'#fff')+L.stacked.s(C['full-color'])),'social/profile-full-logo-white.png');
 await shot(svg([190,25,620,620],512,icon(C['full-color'])),'social/website-icon-512.png');
 // sign previews reuse the wall styling from build-styles.js
 const src=fs.readFileSync(__dirname+'/build-styles.js','utf8');const defs=src.match(/const defs=`([\s\S]*?)`;/)[1];
